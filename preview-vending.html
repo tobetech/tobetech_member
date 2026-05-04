@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preview - แอปตู้กด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-white to-teal-50 min-h-screen">
+  <!-- แท็บสลับดู 2 หน้า -->
+  <div class="fixed top-2 right-2 z-10 flex gap-2">
+    <button onclick="show('login')" id="btn-login" class="px-3 py-1.5 rounded-lg bg-emerald-200 text-emerald-800 text-sm font-medium">Login</button>
+    <button onclick="show('vending')" id="btn-vending" class="px-3 py-1.5 rounded-lg bg-gray-200 text-gray-600 text-sm">Vending</button>
+  </div>
+
+  <!-- หน้า Login (Preview) -->
+  <div id="page-login" class="hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-100 to-pink-200 px-4 py-12">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8">
+      <div class="flex justify-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-pink-200 flex items-center justify-center shadow text-pink-600 text-2xl">→</div>
+      </div>
+      <h2 class="text-2xl font-bold text-center text-pink-600 mb-2">เข้าสู่ระบบ</h2>
+      <p class="text-center text-gray-500 mb-6">กรุณาเข้าสู่ระบบเพื่อเข้าถึงหน้าตู้กด</p>
+      <div class="mb-4">
+        <label class="text-sm font-medium text-gray-700">อีเมล</label>
+        <div class="mt-1 bg-blue-50 border border-pink-200 rounded-xl px-3 py-3">demo@example.com</div>
+      </div>
+      <div class="mb-4">
+        <label class="text-sm font-medium text-gray-700">รหัสผ่าน</label>
+        <div class="mt-1 bg-blue-50 border border-pink-200 rounded-xl px-3 py-3">••••••••</div>
+      </div>
+      <button class="w-full mt-2 bg-gradient-to-r from-pink-500 to-pink-400 text-white py-3 rounded-xl font-semibold shadow-lg">
+        เข้าสู่ระบบ
+      </button>
+      <button class="w-full text-center text-sm text-pink-500 mt-4">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+    </div>
+  </div>
+
+  <!-- หน้า Vending (Preview) -->
+  <div id="page-vending" class="max-w-lg mx-auto px-4 py-6 pb-20">
+    <header class="bg-white/80 backdrop-blur border-b border-emerald-200 rounded-b-xl mb-6">
+      <div class="px-4 py-3 flex justify-between items-center">
+        <h1 class="text-lg font-bold text-emerald-800">ซื้อจากตู้กด</h1>
+        <div class="flex items-center gap-2">
+          <a href="#" class="text-sm text-emerald-600">Dashboard</a>
+          <button class="flex items-center gap-1.5 px-3 py-1.5 text-gray-600 rounded-lg">⎋ ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6 mb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 text-xl">👤</div>
+        <div>
+          <h2 class="font-semibold text-gray-800">QR ประจำตัว</h2>
+          <p class="text-sm text-gray-500">แสดง QR นี้ที่ตู้กดเพื่อซื้อสินค้า</p>
+        </div>
+      </div>
+      <div class="flex justify-center bg-gray-50 rounded-xl p-4">
+        <img id="qr-img" src="" alt="QR Code" width="220" height="220" class="rounded-lg mx-auto" />
+      </div>
+      <p class="text-center text-xs text-gray-400 mt-3">ตู้กดจะสแกน QR นี้เพื่อยืนยันตัวตน แล้วส่งการซื้อกลับมาในแอป</p>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-lg border border-emerald-100 overflow-hidden">
+      <div class="px-4 py-3 border-b border-emerald-100 flex items-center gap-2">
+        <span class="text-emerald-600 text-xl">🛒</span>
+        <h2 class="font-semibold text-gray-800">ประวัติการซื้อจากตู้กด</h2>
+      </div>
+      <div class="py-8 text-center text-gray-500 text-sm">
+        ยังไม่มีรายการซื้อจากตู้กด<br>หลังซื้อ ตู้จะส่งข้อมูลกลับมาแสดงที่นี่
+      </div>
+    </section>
+
+    <details class="mt-6 bg-white/60 rounded-xl border border-emerald-100 p-4 text-sm text-gray-600">
+      <summary class="cursor-pointer font-medium text-gray-700">API สำหรับตู้กด</summary>
+      <div class="mt-3 space-y-2 font-mono text-xs break-all">
+        <p><strong>ยืนยันผู้ใช้:</strong> POST /api/vending/validate — Body: { "userId": "&lt;uuid จาก QR&gt;" }</p>
+        <p><strong>Webhook:</strong> POST /api/webhook/vending — Body: { "userId", "machineId", "productName?", "amount?" }</p>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    function show(page) {
+      document.getElementById('page-login').classList.add('hidden');
+      document.getElementById('page-vending').classList.add('hidden');
+      document.getElementById('btn-login').className = 'px-3 py-1.5 rounded-lg text-sm font-medium ' + (page === 'login' ? 'bg-emerald-200 text-emerald-800' : 'bg-gray-200 text-gray-600');
+      document.getElementById('btn-vending').className = 'px-3 py-1.5 rounded-lg text-sm font-medium ' + (page === 'vending' ? 'bg-emerald-200 text-emerald-800' : 'bg-gray-200 text-gray-600');
+      if (page === 'login') {
+        document.getElementById('page-login').classList.remove('hidden');
+      } else {
+        document.getElementById('page-vending').classList.remove('hidden');
+      }
+    }
+    // QR ตัวอย่างจาก API
+    var qrPayload = encodeURIComponent(JSON.stringify({ userId: 'preview-user-uuid', email: 'demo@example.com', ts: Date.now() }));
+    document.getElementById('qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + qrPayload;
+    show('vending');
+  </script>
+</body>
+</html>
